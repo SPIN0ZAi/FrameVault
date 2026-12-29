@@ -8,13 +8,15 @@
 
 [![Live Demo](https://img.shields.io/badge/🌐%20Live%20Demo-frame--vault--xi.vercel.app-00D1C1?style=for-the-badge)](https://frame-vault-xi.vercel.app)
 &nbsp;
-[![Next.js](https://img.shields.io/badge/Next.js%2015-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![CI](https://img.shields.io/github/actions/workflow/status/SPIN0ZAi/FrameVault/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/SPIN0ZAi/FrameVault/actions)
+&nbsp;
+[![Next.js](https://img.shields.io/badge/Next.js%2016-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 &nbsp;
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 &nbsp;
 [![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma)](https://www.prisma.io)
 &nbsp;
-[![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 </div>
 
@@ -25,8 +27,14 @@
 <table>
   <tr>
     <td colspan="2" align="center">
+      <img src="docs/screenshots/home-winter-live.png" alt="FrameVault Live Home Page with Winter Wonderland Theme" width="100%" />
+      <br/><sub><b>Live Home Page (Winter Wonderland)</b> — rotating hero carousel, live ratings, ambient snow particle engine, and morphing vault logo</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
       <img src="docs/screenshots/home-hero.png" alt="FrameVault Home Page" width="100%" />
-      <br/><sub><b>Home Page</b> — rotating hero carousel with live ratings, Popular Right Now, and personalized recommendations</sub>
+      <br/><sub><b>Classic Home View</b> — Popular Right Now and personalized recommendations</sub>
     </td>
   </tr>
   <tr>
@@ -231,6 +239,22 @@
 - Applied to: trending, popular, top-rated, discover, similar movies, actor filmographies
 
 </details>
+
+---
+
+## 🏗️ Architecture Overview
+
+```mermaid
+flowchart LR
+    B[Browser / React 19 UI] --> N[Next.js 16 App Router & API Routes]
+    N --> A[NextAuth v5 + Upstash Rate Limiting]
+    N --> P[Prisma ORM -> PostgreSQL / Supabase]
+    N --> S[Supabase S3 Storage - Posters/Banners]
+    N --> T[TMDB API + Adult Content Filter]
+    B --> C[Theme Engine + 60fps Particle Canvas]
+```
+
+*Tip: Browse publicly immediately on [frame-vault-xi.vercel.app](https://frame-vault-xi.vercel.app) — films, shows, actors, leaderboards, mood discovery, and dynamic movie atmospheres work without signing in.*
 
 ---
 
